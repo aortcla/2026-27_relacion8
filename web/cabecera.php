@@ -28,22 +28,21 @@ include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 include(RUTABASE."/scripts/librerias/validacion.php");
 include(RUTABASE."/scripts/librerias/masFunciones.php");
 
-//creo todos los objetos que necesita mi aplicación
-$arrayPuntosDefecto = [
-        new Punto(100, 200, "blue", 3),
-        new Punto(300, 150, "green", 1),
-        new Punto(50,  400, "red", 2)
-    ];
 
-$puntos = [];
-$datosPunto = [];
+//array para los colores de personalizar
+const COLORESTEXTO = [
+    "Rojo" => "255,0,0",
+    "Verde" => "0,255,0",
+    "Azul" => "0,0,255",
+    "Negro" => "255,255,255",
+    "Blanco" => "0,0,0"
+];
 
-if(lecturaFichero("imagen_".obtenerIpNavegador().".dat", $datosPuntos))
-{
-    foreach($datosPunto as $dato)
-    {
-        array_push($puntos, new Punto(intval($dato[0]), intval($dato[1]), $dato[2], intval($dato[3])));
-    }
-}
-else
-    $puntos = $arrayPuntosDefecto;
+const COLORESFONDO = [
+    "Rojo" => "255,0,0",
+    "Verde" => "0,255,0",
+    "Azul" => "0,0,255",
+    "Negro" => "255,255,255",
+    "Blanco" => "0,0,0"
+];
+

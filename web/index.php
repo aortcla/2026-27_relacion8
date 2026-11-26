@@ -14,11 +14,13 @@ $barra=[
     ]
 ];
 
+
+
 //dibuja la plantilla de la vista
-inicioCabecera("APLICACION PRIMER TRIMESTRE");
+inicioCabecera("RELACION 8");
 cabecera();
 finCabecera();
-inicioCuerpo("2DAW APLICACION", $barra);
+inicioCuerpo("RELACION 8", $barra);
 cuerpo();  //llamo a la vista
 finCuerpo();
 // **********************************************************
@@ -32,4 +34,6 @@ function cuerpo()
 {
 ?>
 <?php
+
+
 }
