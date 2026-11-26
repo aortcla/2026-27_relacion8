@@ -1,0 +1,224 @@
+@charset "UTF-8";
+
+/* Regla global para evitar que bordes o paddings aumenten el tamaño real de las cajas */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a261e;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #3e3226;
+  line-height: 1.47059;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+#documento {
+  margin: 0 auto;
+  background-color: #fcf8ee;
+  width: 100%; /* Se adapta a pantallas más pequeñas sin salirse */
+  max-width: 700px; /* Mantiene el límite máximo original */
+  border-radius: 12px;
+  box-shadow: 0px 12px 35px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(212, 160, 23, 0.15);
+  overflow: hidden;
+  border: 3px solid #7c6435;
+  overflow-wrap: break-word; /* Evita que textos o URLs largas rompan el ancho */
+}
+
+/* Asegura que imágenes o tablas internas nunca superen el ancho de #documento */
+#documento img, 
+#documento table, 
+#documento iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+#cabecera {
+  background: linear-gradient(135deg, #2b4731 0%, #17271b 100%);
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap; /* Permite que los elementos bajen de línea si no caben */
+  gap: 16px; /* Espacio seguro entre elementos flex */
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid #d4a017;
+}
+
+#cabecera #logo {
+  width: 60px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0; /* Evita que el logo se aplaste */
+  filter: drop-shadow(0px 0px 6px rgba(212, 160, 23, 0.7));
+}
+
+#cabecera #titulo {
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #f3e5ab;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+  font-family: "Georgia", serif;
+  min-width: 0; /* Permite que el texto se ajuste dentro de Flexbox */
+}
+
+.boton {
+  background: linear-gradient(180deg, #d4a017 0%, #aa7c11 100%);
+  color: #2b1d0c;
+  border: 2px solid #5a400a;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  max-width: 100%; /* Evita desbordamiento en botones con texto muy largo */
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.boton a {
+  text-decoration: none;
+  color: #2b1d0c;
+}
+
+.boton a:visited {
+  text-decoration: none;
+  color: #2b1d0c;
+}
+
+.boton a:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.boton:hover {
+  background: linear-gradient(180deg, #e6b325 0%, #c28f14 100%);
+  color: #1a1207;
+  box-shadow: 0px 0px 10px rgba(212, 160, 23, 0.8);
+  transform: translateY(-1px);
+}
+
+#pie {
+  background-color: #17271b;
+  color: #c9b996;
+  font-size: 0.75rem;
+  padding: 24px;
+  text-align: center;
+  border-top: 2px solid #d4a017;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+#pie footer hr {
+  border: 0;
+  border-top: 1px solid #d4a017;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.for_texto {
+  border: 2px solid #b59f78;
+  background-color: #fffefb;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #3e3226;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.for_texto:focus {
+  outline: none;
+  border-color: #d4a017;
+  box-shadow: 0px 0px 8px rgba(212, 160, 23, 0.5);
+}
+
+.error {
+  background-color: #fae6e6;
+  color: #8b0000;
+  border: 2px solid #b33939;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.barraMenu {
+  background-color: #1f3323;
+  padding: 0;
+  border-bottom: 2px solid #d4a017;
+}
+
+.barraMenu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* Si hay muchos enlaces, pasan a la siguiente fila en vez de salirse */
+  justify-content: center;
+  align-items: center;
+}
+
+.barraMenu ul li {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.barraMenu ul li a {
+  display: block;
+  text-decoration: none;
+  color: #c9b996;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding: 14px 20px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.barraMenu ul li a:hover {
+  color: #d4a017;
+  background-color: rgba(212, 160, 23, 0.1);
+  text-shadow: 0px 0px 6px rgba(212, 160, 23, 0.6);
+}
+
+#barraLogin {
+  background-color: #0f1a12;
+  color: #d4a017;
+  font-size: 0.8rem;
+  text-align: right;
+  padding: 6px 24px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+#barraUbicacion {
+  background-color: #eae1cc;
+  padding: 10px 24px;
+  font-size: 0.8rem;
+  color: #5c4d32;
+  border-bottom: 1px solid #d3c5a3;
+}
+
+#barraUbicacion a {
+  color: #2b4731;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+#barraUbicacion a:hover {
+  color: #d4a017;
+  text-decoration: underline;
+}
