@@ -20,7 +20,15 @@ spl_autoload_register(function ($clase){
         }
       else
         {
-            throw new Exception("La clase $clase no se ha encontrado.");
+            $ruta=RUTABASE."/aplicacion/clases/";
+            $fichero=$ruta."$clase.php";
+            
+            if (file_exists($fichero))
+            {
+                require_once($fichero);
+            }else{
+                throw new Exception("La clase $clase no se ha encontrado.");
+            }
         }
 });
 
@@ -31,18 +39,18 @@ include(RUTABASE."/scripts/librerias/masFunciones.php");
 
 //array para los colores de personalizar
 const COLORESTEXTO = [
-    "Rojo" => "255,0,0",
-    "Verde" => "0,255,0",
-    "Azul" => "0,0,255",
-    "Negro" => "255,255,255",
-    "Blanco" => "0,0,0"
+    "Rojo" => "red",
+    "Verde" => "green",
+    "Azul" => "blue",
+    "Negro" => "black",
+    "Blanco" => "white"
 ];
 
 const COLORESFONDO = [
-    "Rojo" => "255,0,0",
-    "Verde" => "0,255,0",
-    "Azul" => "0,0,255",
-    "Negro" => "255,255,255",
-    "Blanco" => "0,0,0"
+    "Rojo" => "red",
+    "Verde" => "green",
+    "Azul" => "blue",
+    "Negro" => "black",
+    "Blanco" => "white"
 ];
 

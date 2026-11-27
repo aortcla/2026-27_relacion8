@@ -17,7 +17,7 @@ body {
 
 #documento {
   margin: 0 auto;
-  background-color: #fcf8ee;
+  background-color: white;
   width: 100%; /* Se adapta a pantallas más pequeñas sin salirse */
   max-width: 700px; /* Mantiene el límite máximo original */
   border-radius: 12px;

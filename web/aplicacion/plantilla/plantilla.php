@@ -69,6 +69,7 @@ function inicioCuerpo(string $cabecera, array $ubicacion = [])
                     <li><a href="/index.php">Inicio</a></li>
                     <li><a href="/aplicacion/personalizar/index.php">Index Personalizar</a></li>
                     <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                    <li><a href="/aplicacion/texto/verTexto.php">Ver Textos</a></li>
                  </ul>
                 
             </div>

@@ -12,51 +12,76 @@ $barra = [
     ]
 ];
 
+$colorfondo = "white";
+$colortexto = "black";
+
+if(isset($_COOKIE["cookieColorFondo"])){
+    $colorfondo = $_COOKIE["cookieColorFondo"];
+}
+
+if(isset($_COOKIE["cookieColorTexto"])){
+    $colortexto = $_COOKIE["cookieColorTexto"];
+}
+
+
+if(isset($_POST["guardar"])){
+
+    $colorfondo = $_POST["fondo"];
+    $colortexto = $_POST["texto"];
+    
+    setcookie("cookieColorFondo", $colorfondo, time()+60*60*24*2);
+    setcookie("cookieColorTexto", $colortexto, time()+60*60*24*2);
+
+}
+
 
 //dibuja la plantilla de la vista
 inicioCabecera("inicio");
-cabecera();
+cabecera($colorfondo, $colortexto);
 finCabecera();
 inicioCuerpo("INICIO PERSONALIZACION", $barra);
-cuerpo();  //llamo a la vista
+cuerpo($colorfondo, $colortexto);  //llamo a la vista
 finCuerpo();
 // **********************************************************
 
 //vista
-function cabecera()
+function cabecera(string $colorfondo, string $colortexto)
 {
 ?>
     <!--Esto va en el head-->
+    <style>
+        #documento {
+            background-color: <?php echo $colorfondo ?>;
+            color: <?php echo $colortexto ?>;
+        }
+    </style>
 <?php
 }
 
 //vista
-function cuerpo()
+function cuerpo(string $colorfondo, string $colortexto)
 {
 ?>
-
-    <form action="#" method="$_POST">
+    <form action="#" method="post">
         <h3>Color de Fondo: </h3>
-        <select name="">
-                <?php
-                    foreach (COLORESFONDO as $color => $valor) {
-                        ?> <option> <?php echo $color; ?> </option> <?php
-                    }
-                ?>
+        <select name="fondo">
+            <?php foreach (COLORESFONDO as $color => $valor) { ?>
+                <option value="<?php echo $valor; ?>" <?php if ($valor == $colorfondo) echo "selected"; ?>>
+                    <?php echo $color; ?>
+                </option>
+            <?php } ?>
         </select>
 
         <h3>Color de Texto: </h3>
-        <select name="">
-                <?php
-                    foreach (COLORESTEXTO as $color => $valor) {
-                        ?> <option> <?php echo $color; ?> </option> <?php
-                    }
-                ?>
+        <select name="texto">
+            <?php foreach (COLORESTEXTO as $color => $valor) { ?>
+                <option value="<?php echo $valor; ?>" <?php if ($valor == $colortexto) echo "selected"; ?>>
+                    <?php echo $color; ?>
+                </option>
+            <?php } ?>
+        </select>
         <br>
         <input type="submit" name="guardar">
-        </select>
     </form>
 <?php
-
-
 }
