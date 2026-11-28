@@ -492,8 +492,4 @@
 
     }
 
-<<<<<<< HEAD
 //comentario de purbea para subida de git DEV
-=======
-//comentario para revisar subida a git
->>>>>>> c44202ffc15a49801f2eea252977b91b66f809b0
