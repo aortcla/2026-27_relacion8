@@ -41,7 +41,7 @@
                                       $this->getCodRole("normales"));
             $this->anadirUsuario("Es usuario profesor","profesor","profe",
                                       $this->getCodRole("administradores"));
-            $this->anadirUsuario("Vicente Tejero","vicente","profesor",
+            $this->anadirUsuario("Ángel Ortiz","angel","alum",
                                       $this->getCodRole("administradores"));
 
         }
@@ -120,7 +120,7 @@
          */
         function existeRole(int $codRole):bool
         {
-            
+            return isset($this->_roles[$codRole]);
         }
 
         /**
@@ -147,7 +147,18 @@
          */
         function getPermisoRole(int $codRole, int $numero): bool
         {
+
+            if(!$this->existeRole($codRole)){
+                return false;
+            }
               
+            $permiso = false;
+
+            if(isset($this->_roles[$codRole]['permisos'][$numero]))
+                $permiso=$this->_roles[$codRole]['permisos'][$numero];
+
+            return $permiso;
+
         }
 
         /**
@@ -175,7 +186,7 @@
 
             //la contraseña la guardo encriptada
 			//establecer el método
-            $contrasena= método encriptado;
+            $contrasena= password_hash($contrasena, PASSWORD_BCRYPT);
 
             //busco cual es el ultimo codigo
             $cont=0;
@@ -234,6 +245,8 @@
          */
         function existeCodUsuario(int $codUsuario):bool
         {
+
+            return isset($this->_usuarios[$codUsuario]);
             
         }
 
@@ -246,7 +259,15 @@
          */
         function existeUsuario(string $nick):bool
         {
-               
+               $flag = false;
+
+               foreach ($this->_usuarios as $value) {
+                    if($value === $nick){
+                        $flag = true;
+                    }     
+               }
+
+               return $flag;
         }
 
         /**
@@ -269,14 +290,8 @@
             //recojo cual es el codigo
             $codigo=$this->getCodUsuario($nick);
             
-			//establecer el metodo de encriptado
-            $contrasena= metodo de encriptado;
 
-            if ($this->_usuarios[$codigo]["contrasenia"]!=$contrasena)
-                 return false;
-                
-            // es valido
-            return true; 
+            return password_verify($contrasena, $this->_usuarios[$codigo]["contrasenia"]);
         }
 
          /**
@@ -289,7 +304,13 @@
          */
         function getPermiso(int $codUsuario, int $numero):bool
         {
+            $flag = false;
 
+            if($this->existeCodUsuario($codUsuario))
+                if(validaRango($numero, $this->_roles[$this->getUsuarioRole($codUsuario)]['permisos'], 2))
+                    $flag = true;
+
+            return $flag;
         }
 
         /**
@@ -302,6 +323,11 @@
         function getPermisos(int $codUsuario):array|false
         {
 
+            if(!$this->existeCodUsuario($codUsuario)){
+                return false;
+            }
+
+            return $this->_roles[$this->_usuarios[$codUsuario]['cod_role']]['permisos'];
 
         }
 
@@ -329,7 +355,7 @@
          */
         function getBorrado(int $codUsuario):bool
         {
-
+            return $this->existeCodUsuario($codUsuario);
 
         }
 
@@ -376,6 +402,12 @@
         function setContrasenia(int $codUsuario, string $contrasenia):bool
         {
 
+            if(!$this->existeCodUsuario($codUsuario))
+                return false;
+
+            $this->_usuarios[$codUsuario]['contrasenia'] = password_hash($contrasenia, PASSWORD_BCRYPT);
+
+            return true;
 
         }
 
@@ -410,6 +442,15 @@
         function setUsuarioRole(int $codUsuario, int $role):bool
         {
  
+            if(!$this->existeCodUsuario($codUsuario))
+                return false;
+
+            if(!$this->existeRole($role))
+                return false;
+
+            $this->_usuarios[$codUsuario]["cod_role"] = $role;
+
+            return true;
 
         }
 
@@ -421,6 +462,15 @@
          */
         function dameUsuarios():array
         {
+
+           $usuarios = [];
+
+            foreach($this->_usuarios as $clave=>$usu)
+            {
+                $usuarios[$clave] = $usu['nick'];
+            }
+
+            return $usuarios;
 
         }
 

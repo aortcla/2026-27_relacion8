@@ -54,3 +54,4 @@ const COLORESFONDO = [
     "Blanco" => "white"
 ];
 
+session_start();
