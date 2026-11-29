@@ -259,15 +259,16 @@
          */
         function existeUsuario(string $nick):bool
         {
-               $flag = false;
+            $encontrado = false;
 
-               foreach ($this->_usuarios as $value) {
-                    if($value === $nick){
-                        $flag = true;
-                    }     
-               }
+            foreach($this->_usuarios as $usu)
+            {
+                if($usu['nick']===$nick)
+                    $encontrado = true;
+            }
 
-               return $flag;
+
+            return $encontrado;
         }
 
         /**
@@ -492,4 +493,4 @@
 
     }
 
-//comentario de purbea para subida de git DEV
+//comentario de purbea para subida de git DEV 2

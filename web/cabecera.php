@@ -55,3 +55,9 @@ const COLORESFONDO = [
 ];
 
 session_start();
+
+$acl = new ACLArray();
+$acceso = new Acceso();
+
+$acl->anadirRole("usuario", [1=>false]);
+$acl->anadirUsuario("Angel Ortiz Claros", "aortcla", "1234", $acl->getCodRole("usuario"));
